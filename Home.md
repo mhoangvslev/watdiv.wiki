@@ -1,6 +1,6 @@
 WatDiv Dataset Description Language Tutorial
 ============================================
-This page is a modified version of the original documentation [here](https://dsg.uwaterloo.ca/watdiv/watdiv-schema-tutorial and aims to explain the specificities of this fork.
+This page is a modified version of the original documentation [here](https://dsg.uwaterloo.ca/watdiv/watdiv-schema-tutorial) and aims to explain the specificities of this fork.
 * * *
 
 #### Author: Güneş Aluç, Minh-Hoang DANG
@@ -14,7 +14,9 @@ The WatDiv dataset description language consists of four main constructs: namesp
 
 A dataset description model needs to conform to the following syntax:
 
-[DatasetDescriptionModel](#DatasetDescriptionModel) :== [NamespaceDeclaration](#NamespaceDeclaration)\* [EntityDeclaration](#EntityDeclaration)+ [PropertyDeclaration](#PropertyDeclaration)\*
+|                                                                                                                                                                                                	|
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| [DatasetDescriptionModel](#DatasetDescriptionModel) :== [NamespaceDeclaration](#NamespaceDeclaration)\* [EntityDeclaration](#EntityDeclaration)+ [PropertyDeclaration](#PropertyDeclaration)\* 	|
 
 In other words, it must consist of zero or more [NamespaceDeclaration](#NamespaceDeclaration) constructs, followed by at least one [EntityDeclaration](#EntityDeclaration) construct, followed by zero or more [PropertyDeclaration](#PropertyDeclaration) constructs.
 
@@ -25,29 +27,12 @@ Namespace declarations are optional but highly recommended as they simplify sche
 
 Namespace declarations consist of two parts: a _namespace identifier_ ([NSIdentifier](#NSIdentifier)) and a _prefix_ ([NSPrefix](#NSPrefix)) part, and they have the following syntax:
 
-[NSIdentifier](#NSIdentifier)
-
-::=
-
-[NCName](https://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-NCName)
-
-[NSPrefix](#NSPrefix)
-
-::=
-
-[URI](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)
-
-[NSLocalName](#NSLocalName)
-
-::=
-
-[NCName](https://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-NCName)
-
-[NamespaceDeclaration](#NamespaceDeclaration)
-
-::=
-
-'#namespace'   '\\s'   [NSIdentifier](#NSIdentifier)   '='   [NSPrefix](#NSPrefix)   '\\n'
+|                                               	|     	|                                                                                            	|
+|-----------------------------------------------	|-----	|--------------------------------------------------------------------------------------------	|
+| [NSIdentifier](#NSIdentifier)                 	| ::= 	| [NCName](https://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-NCName)                     	|
+| [NSPrefix](#NSPrefix)                         	| ::= 	| [URI](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)                                  	|
+| [NSLocalName](#NSLocalName)                   	| ::= 	| [NCName](https://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-NCName)                     	|
+| [NamespaceDeclaration](#NamespaceDeclaration) 	| ::= 	| '#namespace'   '\\s'   [NSIdentifier](#NSIdentifier)   '='   [NSPrefix](#NSPrefix)   '\\n' 	|
 
 Consider the following namespace declaration:
 
@@ -56,17 +41,20 @@ Consider the following namespace declaration:
 The prefix _http://db.uwaterloo.ca/watdiv/_ is assigned to the namespace identifier _watdiv_, which can be cross-referenced in subsequent statements using the syntax [NSIdentifier](#NSIdentifier):[NSLocalName](#NSLocalName). In that case, [NSIdentifier](#NSIdentifier) will be automatically replaced by the prefix _http://db.uwaterloo.ca/watdiv/_.
 
 For example,
-
+```xml
  watdiv:**Genre** 
+```
 
 will become
 
+```xml
  http://db.uwaterloo.ca/watdiv/**Genre** 
+```
 
 3\. Declaring Entities
 ----------------------
 
-WatDiv dataset description model supports two types of entities: _scalable_ and _non-scalable_.
+WatDiv dataset description model supports two types of entities: `_scalable_` and `_non-scalable_`.
 
 The number of instantiations of a scalable entity increases proportionally with the scale factor used in [dataset generation](http://db.uwaterloo.ca/watdiv/#installation). In contrast, non-scalable entities always have a constant number of instantiations, irrespective of the scale factor.
 
